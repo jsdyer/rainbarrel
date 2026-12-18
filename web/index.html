@@ -1,40 +1,97 @@
 <!doctype html>
-<html lang="en-CA" data-theme="forest">
+<html lang="en-CA" data-theme="lagoon">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="{{DESCRIPTION}}">
-  <title>{{TITLE}} · CoolCode</title>
+  <meta name="referrer" content="no-referrer">
+  <title>Rain barrel calculator with historical Canadian rainfall · CoolCode</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./style.css">
   <script type="module" src="./app.mjs"></script>
   {{VISIT_COUNTER}}
 </head>
 <body data-tool-id="{{TOOL_ID}}">
-  <a class="skip" href="#main">Skip to content</a>
-  <header><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="{{SOURCE_URL}}">Source &amp; instructions ↗</a></header>
-  <main id="main">
-    <h1>{{TITLE}}</h1>
-    <p class="intro">{{DESCRIPTION}}</p>
-    {{COMMITMENTS}}
-    <section aria-labelledby="example-title">
-      <h2 id="example-title">Remove duplicate lines</h2>
-      <p>Edit the city names or paste your own list, one item per line. The first copy of each line keeps its place.</p>
-      <p id="status" role="status" aria-live="polite">3 unique lines. 1 duplicate removed.</p>
-      <div class="panels">
-        <div><label for="input">Original lines</label><textarea id="input" rows="5" maxlength="100000" spellcheck="false" placeholder="Paste one item per line">Halifax
-Langley
-Halifax
-Vancouver</textarea></div>
-        <div><label for="output">Cleaned lines</label><textarea id="output" rows="5" readonly spellcheck="false">Halifax
-Langley
-Vancouver</textarea></div>
+<a class="skip" href="#main">Skip to calculator</a>
+<header><a href="https://coolcode.ca/">← CoolCode.ca</a><nav aria-label="On this page"><a href="#daily">Daily log</a><a href="#sources">Sources</a></nav></header>
+<main id="main">
+  <div class="mast">
+    <div><h1>{{TITLE}}</h1><p>{{DESCRIPTION}}</p>{{COMMITMENTS}}</div>
+    <svg class="shed" viewBox="0 0 336 155" aria-hidden="true">
+      <circle cx="115" cy="92" r="59" fill="#82c9ed"/>
+      <g fill="#f0fbff"><path d="M20 47a11 11 0 0 1 7-21 18 18 0 0 1 35 3 10 10 0 0 1 6 18zM186 33a10 10 0 0 1 7-19 17 17 0 0 1 32 3 9 9 0 0 1 6 16Z"/></g>
+      <path d="M21 56l-5 10m24-10-5 10m24-10-5 10M24 77l-5 10m24-10-5 10m222-41-5 10m25-10-5 10m-6 12-5 10M170 6l-4 9m-17-7-4 9" stroke="#3385ac" stroke-width="4" stroke-linecap="round"/>
+      <path d="M64 141V71l46-39h80v109" fill="#ffda92"/>
+      <path d="M113 72h78v69h-78" fill="#f4ad5b"/>
+      <path d="M51 74l48-49h65l45 49H103l-26-26" fill="#d85c35"/>
+      <path d="M48 73l50-50 50 50" fill="#ffda92" stroke="#923f34" stroke-width="8"/>
+      <path d="M84 141V92h25v49M135 87h28v26h-28" fill="#0c455a"/>
+      <path d="M149 87v26m-14-13h28" stroke="#fff0c8" stroke-width="4"/>
+      <path d="M144 73h59v16h27v15" stroke="#153c4e" stroke-width="8" fill="none" stroke-linejoin="round"/>
+      <rect x="201" y="98" width="53" height="45" fill="#008373" rx="7"/>
+      <path d="M199 101h57m-53 13h49m-49 16h49" stroke="#114a4b" stroke-width="5"/>
+      <path d="M239 121h22v7" stroke="#ffd172" stroke-width="6" fill="none"/>
+      <path d="M291 143q-42-41-9-25-16-55 12-26 4-35 19-22 12 9-6 39 50-18 3 34M47 144Q6 99 40 112q-2-38 17-2 26-24 5 34" fill="#25875b"/>
+      <path d="M1 144q177-10 331 0-112 16-331 0" fill="#185a55"/>
+    </svg>
+  </div>
+  <noscript><p>Enable JavaScript for the calculator. In July 2025, two 200 L barrels supplied 468 L at Fort Langley versus 268 L with one for the example garden.</p></noscript>
+  <p id="error" role="alert" hidden></p>
+  <div id="calc" hidden>
+    <section class="controls card" aria-labelledby="question">
+      <div class="title"><h2 id="question">Would a second barrel have helped?</h2><button id="reset">Reset example</button></div>
+      <div class="locations">
+        <label><span>Month</span><select id="month"></select></label>
+        <label><span><span class="a">A</span> First station</span><select id="a"></select></label>
+        <label><span><span class="b">B</span> Compare with</span><select id="b"></select></label>
       </div>
-      <div class="actions"><button id="sample" type="button">Restore example</button><button id="clear" type="button">Clear</button><button id="copy" type="button" hidden>Copy result</button></div>
-      <noscript><p>This tool needs JavaScript to process your text. The source is available above.</p></noscript>
+      <div class="settings">
+        <label>Roof area <output for="roof"></output><input type="range" id="roof"></label>
+        <label>Evening use <output for="draw"></output><input type="range" id="draw"></label>
+        <label>Each barrel <output for="capacity"></output><input type="range" id="capacity"></label>
+        <label>Rain collected <output for="rate"></output><input type="range" id="rate"></label>
+      </div>
+      <div class="title"><p id="setup"></p><a href="#totals">See results ↓</a></div>
     </section>
-    <!-- common-use-links -->
-    <aside aria-label="Privacy"><strong>Stays on your device.</strong> The browser processes your text in this tab. Reloading clears it.</aside>
-  </main>
-  <footer>Part of <a href="https://coolcode.ca/">the CoolCode collection</a>. {{ISSUE_LINK}}</footer>
+    <section id="totals" aria-label="Monthly comparison" class="pair" tabindex="-1"></section>
+    <p class="sr" id="updates" role="status"></p>
+    <div class="share"><button id="copy">Copy comparison link</button><button id="save">Download daily CSV</button><button id="print">Print</button><span role="status" id="copied"></span><input aria-label="Select and copy this link" id="url" readonly hidden></div>
+    <section id="daily" class="card">
+      <div class="title"><h2>Follow the water</h2><button id="wet">Jump to heaviest rain</button></div>
+      <p id="scale"></p>
+      <div id="charts" class="pair"></div>
+      <div class="scrub">
+        <button id="prev" aria-label="Previous day">←</button>
+        <label><output for="day" id="dayText"></output><input type="range" id="day" aria-label="Day of month" min="1"></label>
+        <button id="next" aria-label="Next day">→</button>
+      </div>
+      <div class="pair" id="readings"></div>
+      <details id="log"><summary>All daily readings and water balances</summary><div id="tables"></div></details>
+    </section>
+    <section id="months" class="card">
+      <h2>Try another month</h2>
+      <p>Extra litres supplied by a second barrel, starting empty each month. Choose any month to replay it. A gap means at least one daily reading was missing or flagged.</p>
+      <div id="choices"></div>
+    </section>
+  </div>
+  <section id="sources" class="card">
+    <h2>Check the numbers</h2>
+    <p id="scope"></p>
+    <div class="pair" id="links"></div>
+    <p><a id="archive" href="https://coolcode.ca/weatherarchive/">Compare rainfall in Weather Archive ↗</a> for the same stations and dates. The archive may contain revisions. <span id="traces"></span></p>
+    <details open><summary>How the barrels work</summary>
+      <p>Use the horizontal roof area draining to your downspout. For precise changes, select a slider and use the arrow keys. One millimetre of rain over one square metre gives one litre. With 50 m² of roof and 80% collection, 5 mm of rain sends 200 L to storage.</p>
+      <p>Both setups start empty. Each day the model adds collected rain, spills water above capacity, then draws up to the requested evening amount. A pair of linked barrels shares its full capacity. Unused water carries into tomorrow. The coloured bars show the share of total demand supplied. Extra litres compare actual modelled draws over the month.</p>
+      <p>We assume constant demand even on wet days. The model ignores evaporation, freezing, snowmelt and the timing of rain within a day. Station weather can differ from your garden. These are historical scenarios, without a forecast or a watering recommendation.</p>
+    </details>
+    <details><summary>Weather records, trace rain and privacy</summary>
+      <p>Data Source: Environment and Climate Change Canada. Contains information licenced under the <a href="https://github.com/ECCC-MSC/open-data/blob/master/docs/licence/readme_en.md">Data Server End-use Licence of Environment and Climate Change Canada</a>. CoolCode made the calculations independently.</p>
+      <p>We use <a href="https://api.weather.gc.ca/collections/climate-daily?f=html">MSC GeoMet</a> daily <code>TOTAL_RAIN</code> in millimetres by station and local calendar date. The <a href="https://climate.weather.gc.ca/doc/Technical_Documentation.pdf#page=24">rain flag</a> T means trace and counts as zero. Other flags or missing values prevent a monthly result. A gap can change storage on every following day. Figures round to one decimal for display. CSV includes complete months only and retains millilitres.</p>
+      <p>Calculations run in this tab. The copied link includes station IDs, month, day and garden settings after the #. Opening an observation link shares the selected station and dates with that site.</p>
+    </details>
+  </section>
+  <!-- common-use-links -->
+</main>
+<footer><span>By Jeffrey Dyer · <a href="{{SOURCE_URL}}">Source code</a></span>{{ISSUE_LINK}}</footer>
 </body>
 </html>

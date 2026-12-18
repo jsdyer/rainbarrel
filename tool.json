@@ -1,16 +1,33 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "rainbarrel",
+  "title": "Rain Barrel",
+  "description": "Replay Canadian rainfall on your roof and see how much extra water a second barrel could have supplied to your garden.",
+  "category": "places",
+  "tags": [
+    "rainwater harvesting",
+    "rain barrel calculator",
+    "garden",
+    "watering",
+    "irrigation",
+    "roof runoff",
+    "rainfall",
+    "overflow",
+    "water storage",
+    "ECCC",
+    "Climate Daily",
+    "Fort Langley",
+    "Halifax Stanfield",
+    "Calgary",
+    "Toronto",
+    "Vancouver"
+  ],
+  "icon": "chart-no-axes-combined",
+  "url": "/rainbarrel/",
+  "source": "https://github.com/jsdyer/rainbarrel",
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
+    "mode": "snapshot",
+    "detail": "Environment and Climate Change Canada daily rainfall at selected stations drives a garden watering model with adjustable collection and storage."
   }
 }

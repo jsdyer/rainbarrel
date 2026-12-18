@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """Build a browser tool using Python's standard library; no network required."""
+from calendar import monthrange
+from datetime import date
 from html import escape
 import json
 from pathlib import Path
@@ -72,7 +74,56 @@ def is_coolcode(tool):
             and tool["source"].rstrip("/") == f"https://github.com/jsdyer/{slug}")
 
 
-def render_page(page, tool, asset_prefix):
+def rain_metadata(web, tool):
+    """Use the newest dated snapshot and keep earlier links selectable."""
+    files = sorted(web.glob("rain-*.json"))
+    if not files:
+        raise ValueError("Missing rainfall snapshot")
+    editions = []
+    for path in files:
+        stamp = date.fromisoformat(path.stem[5:]).isoformat()
+        snapshot = json.loads(path.read_text(encoding="utf-8"))
+        if snapshot["retrieved"] != stamp:
+            raise ValueError("Rainfall source date and filename disagree")
+        editions.append(stamp)
+    stations = snapshot["stations"]
+    series = [s["months"] for s in stations]
+    if len(stations) < 2 or len({s["id"] for s in stations}) != len(stations):
+        raise ValueError("Expected distinct rainfall stations")
+    periods = sorted(series[0])
+    if not periods or any(sorted(t) != periods for t in series):
+        raise ValueError("Rainfall station months must align")
+    ranges = []
+    for key in periods:
+        first = date.fromisoformat(key + "-01")
+        last = first.replace(day=monthrange(first.year, first.month)[1])
+        if any(len(t[key]) != last.day for t in series):
+            raise ValueError("Rainfall month has wrong number of daily slots")
+        if ranges and ranges[-1][1].toordinal() + 1 == first.toordinal():
+            ranges[-1][1] = last
+        else:
+            ranges.append([first, last])
+    count = sum(None not in t[key] for t in series for key in periods)
+    url = "https://coolcode.ca" + tool["url"]
+    dataset = {
+        "@type": "Dataset", "@id": url + "#sources",
+        "name": "Canadian station rainfall for Rain Barrel",
+        "description": (f"Selected daily rainfall in millimetres at {len(stations)} Canadian stations. "
+                        f"{count} complete station-months. Trace rain and gaps are marked. "
+                        f"Retrieved {stamp}."),
+        "temporalCoverage": [f"{a}/{b}" for a, b in ranges],
+        "spatialCoverage": "Canada",
+        "variableMeasured": "Daily total rainfall (mm)",
+        "creator": {"@type": "Organization", "name": "Environment and Climate Change Canada"},
+        "isBasedOn": "https://api.weather.gc.ca/collections/climate-daily",
+        "license": "https://github.com/ECCC-MSC/open-data/blob/master/docs/licence/readme_en.md",
+        "distribution": {"@type": "DataDownload", "contentUrl": url + files[-1].name,
+                         "encodingFormat": "application/json"},
+    }
+    return editions, dataset
+
+
+def render_page(page, tool, asset_prefix, datasets=()):
     page = page.replace("{{ASSET_PREFIX}}", asset_prefix)
     for token, key in {"TITLE": "title", "DESCRIPTION": "description", "TOOL_ID": "id", "SOURCE_URL": "source"}.items():
         placeholder = "{{" + token + "}}"
@@ -93,7 +144,7 @@ def render_page(page, tool, asset_prefix):
         page = page.replace(placeholder, markup if on_coolcode else "")
     if re.search(r"\{\{[A-Z_]+\}\}", page):
         raise ValueError("Unresolved template placeholder in web/index.html")
-    return add_search_metadata(page, tool)
+    return add_search_metadata(page, tool, datasets=datasets)
 
 
 def build(root=ROOT):
@@ -115,7 +166,10 @@ def build(root=ROOT):
         if common and marker not in page:
             raise ValueError("Add the common-use-links marker to the main page")
         page = page.replace(marker, f'<nav aria-label="Common uses">{links}</nav>' if common else "")
-        index.write_text(render_page(page, tool, "./"), encoding="utf-8")
+        editions, dataset = rain_metadata(web, tool)
+        page = page.replace('</head>', '<meta name="rain-editions" content="' + ','.join(editions) + '">\n</head>')
+        datasets = [dataset] if is_coolcode(tool) and tool["id"] == "rainbarrel" else []
+        index.write_text(render_page(page, tool, "./", datasets), encoding="utf-8")
         for entry in common:
             directory = stage / entry["slug"]
             if directory.exists():

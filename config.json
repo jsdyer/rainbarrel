@@ -1,0 +1,28 @@
+{
+  "years": [2024, 2025, 2026],
+  "months": [5, 6, 7, 8, 9],
+  "defaults": {"a":"1102912", "b":"8202251", "month":"2025-07", "day":8, "roof":50, "draw":20, "capacity":200, "rate":80},
+  "limits": {"roof":[1,500], "draw":[1,250], "capacity":[1,2000], "rate":[1,100]},
+  "stations": {
+    "1100031":"Abbotsford Airport",
+    "3031092":"Calgary Intl",
+    "8300301":"Charlottetown Airport",
+    "3012216":"Edmonton Intl",
+    "1102912":"Fort Langley",
+    "8202251":"Halifax Stanfield",
+    "116C8P0":"Kamloops Pratt Road",
+    "8103201":"Moncton Intl",
+    "7025251":"Montréal Intl",
+    "10253G0":"Nanaimo City Yard",
+    "1105669":"North Vancouver Wharves",
+    "6106001":"Ottawa Intl",
+    "5032161":"Pinawa CANWARN",
+    "4016322":"Qu’Appelle 1",
+    "8403505":"St. John’s Intl",
+    "6158731":"Toronto Intl",
+    "1108395":"Vancouver Intl",
+    "1018621":"Victoria Intl",
+    "8206495":"Yarmouth Airport",
+    "2204101":"Yellowknife Airport"
+  }
+}

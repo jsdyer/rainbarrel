@@ -35,6 +35,21 @@ class BuildTests(unittest.TestCase):
         self.assertFalse((self.root / "dist/private.txt").exists())
         self.assertTrue((self.root / "dist/.nojekyll").exists())
 
+    def test_dataset_comes_from_the_selected_capture(self):
+        build(self.root)
+        page = (self.root / "dist/index.html").read_text()
+        graph = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', page).group(1))["@graph"]
+        app, dataset = graph
+        self.assertEqual(app["about"][0]["@id"],dataset["@id"])
+        self.assertEqual(dataset["creator"]["name"],"Environment and Climate Change Canada")
+        self.assertEqual(dataset["temporalCoverage"], [f"{year}-05-01/{year}-09-30" for year in range(2024,2027)])
+        self.assertIn("254 complete",dataset["description"])
+        self.assertEqual(dataset["distribution"]["contentUrl"],"https://coolcode.ca/rainbarrel/rain-2026-12-18.json")
+        snapshot = self.root / "web/rain-2026-12-18.json"
+        snapshot.rename(snapshot.with_name("rain-2026-12-19.json"))
+        with self.assertRaisesRegex(ValueError, "date and filename"):
+            build(self.root)
+
     def test_reporting_is_scoped_to_initialized_coolcode_tools(self):
         for owner, slug, enabled in [
             ("jsdyer", "coolcode-tool-template", False),
@@ -89,6 +104,7 @@ class BuildTests(unittest.TestCase):
             build(self.root)
 
     def test_navigation_on_nested_pages_is_independent_of_counting(self):
+        self.edit(source="https://github.com/another-owner/rainbarrel")
         folder = self.root / "web" / "records"
         folder.mkdir()
         for name, markup in {
