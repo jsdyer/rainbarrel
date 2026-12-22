@@ -146,3 +146,6 @@ caption{text-align:left;padding:.6rem 0;font-weight:700}
 @media screen and (max-width:370px){
   .locations label{grid-template-columns:5rem 1fr}
 }
+
+.garden-links ul{display:grid;gap:12px 24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));padding:0;list-style:none;margin-bottom:0}
+.garden-links a{display:block;padding:8px 0}

@@ -10,6 +10,7 @@ import shutil
 import tempfile
 from urllib.parse import urlsplit
 
+from gardens import publish as publish_gardens
 from navigation import finish_navigation
 from search_metadata import add_search_metadata
 
@@ -182,6 +183,8 @@ def build(root=ROOT):
                           url=f'{tool["url"]}{entry["slug"]}/')
             body = render_page(definition.read_text(encoding="utf-8"), preset, "../")
             (directory / "index.html").write_text(body, encoding="utf-8")
+        if is_coolcode(tool) and tool["id"] == "rainbarrel":
+            publish_gardens(stage)
         if is_coolcode(tool):
             finish_navigation(stage)
         (stage / ".nojekyll").touch()

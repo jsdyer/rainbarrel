@@ -4,6 +4,7 @@
 
 <!-- coolcode:guide -->
 In July 2025, a 50 m² roof collecting 80% of the rain and a 20 L evening draw would have supplied 268 L from one 200 L barrel at Fort Langley and 468 L from two. Halifax Stanfield supplied 600 L in both cases. Choose July 8 to see how much spilled in the first storm. Raise the evening draw to 25 L and Halifax gains 47 L from the second barrel. Replay a different month, download the daily balance or open the same station pair in Weather Archive.
+The Vancouver comparison shows why a larger roof and a second barrel can give different results. Replay each August and check when the heaviest rain arrived.
 <!-- /coolcode:guide -->
 
 [Try Toronto and Montréal in September 2026](https://coolcode.ca/rainbarrel/#a=6158731&b=7025251&month=2026-09&day=7&edition=2026-12-18). The extra supply is 188 L at Toronto International and 176 L at Montréal International under the defaults.
@@ -23,6 +24,17 @@ One millimetre on 1 m² yields one litre before losses. Enter the projected roof
 Calculations use integer millilitres. Display rounds litres to tenths. The CSV includes day, rain, flag, climate ID, capture date, inputs and both scenarios. Constant daily demand even during rain isolates storage effects. The model omits within-day timing, freezing, evaporation, snowmelt and refills. It gives a historical illustration without recommending irrigation or predicting savings.
 
 The browser calculates scenarios locally. Copying a comparison puts the IDs, period, selected day, snapshot date and settings in the URL fragment. No settings are saved in browser storage. The shared CoolCode page counter receives no calculator inputs. Following an evidence link opens the source with its station and date filters.
+
+## Garden comparisons
+
+- [Fort Langley in July](https://coolcode.ca/rainbarrel/gardens/fort-langley-july/) compares the timing of rain over three summers.
+- [Halifax watering demand](https://coolcode.ca/rainbarrel/gardens/halifax-watering-demand/) varies the nightly draw while holding storage fixed.
+- [Vancouver roof area](https://coolcode.ca/rainbarrel/gardens/vancouver-roof-area/) compares additional storage with a second 50 m² of connected roof.
+- [Toronto overflow](https://coolcode.ca/rainbarrel/gardens/toronto-overflow/) checks available space just before the July 16, 2024 storm.
+
+The offline build renders these pages with `scripts/gardens.py`. They keep the December 18 capture even when a newer edition becomes the default. Each chart and monthly table works without scripts. Following a replay link selects station A, a comparison station, the capture date, exact settings and the highlighted day. The daily log supplies an accessible alternative for every chart.
+
+To add another study, define its route, climate IDs and question in `PAGES`, then its periods and interpretation in `study`. Check the full daily records for both stations and validate the explanation against their dates before publishing. Leave older editions available. Run the tests below, inspect the linked calculator states and register new routes with the hub catalogue for the generated sitemap. The Python test compares each day of both storage sizes to the browser model using Node.
 
 ## Expand or customize
 

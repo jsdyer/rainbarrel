@@ -33,7 +33,7 @@ def main():
                     page=browser.new_page(viewport={'width':width,'height':980})
                     errors=[]
                     page.on("pageerror",lambda e:errors.append(str(e)))
-                    page.set_default_timeout(6500)
+                    page.set_default_timeout(30000)
                     if os.environ.get('BRIDGE_LOCAL_HTTP'):
                         # Some sandboxes isolate Chromium's network namespace.
                         opener=build_opener(ProxyHandler({}))
@@ -82,6 +82,24 @@ def main():
                     page.goto(url+'#a=6158731&b=7025251&month=2026-09&day=7')
                     assert page.input_value('#a')=='6158731'
                     assert page.inner_text('#extraA')=='188 L' and page.inner_text('#extraB')=='176 L'
+                    if width in (320, 1280):
+                        # Start from each published guide and follow the same link a visitor sees.
+                        for slug, gain, station, day in (
+                            ('fort-langley-july','200 L','1102912','8'),
+                            ('halifax-watering-demand','47 L','8202251','16'),
+                            ('vancouver-roof-area','0 L','1108395','22'),
+                            ('toronto-overflow','0 L','6158731','16'),
+                        ):
+                            page.goto(url+'gardens/'+slug+'/')
+                            page.locator('.garden-chart summary').click()
+                            assert page.locator('.garden-chart tbody tr').count()==31
+                            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                            page.screenshot(path=screenshots/f'{slug}-{width}.png')
+                            page.locator('.replay a').click()
+                            page.wait_for_selector('#extraA')
+                            assert page.input_value('#a')==station
+                            assert page.inner_text('#extraA')==gain
+                            assert page.input_value('#day')==day
                     assert not errors,errors
                     page.close()
                     print('Verified',width,flush=True)

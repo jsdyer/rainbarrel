@@ -1,0 +1,40 @@
+body>header>a{display:flex;align-items:center;gap:.6rem}
+.garden-intro{margin:1.6rem 0}
+.garden-intro p:first-child{font-weight:730;letter-spacing:.06em;color:#0c5665}
+.garden-intro h1{font-size:clamp(2.2rem,5.2vw,3.8rem);max-width:32ch}
+.garden-intro p:nth-child(3){font-size:clamp(1.08rem,1.9vw,1.28rem);max-width:74ch}
+.garden-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:1.25rem;align-items:start}
+.garden-note{padding:clamp(18px,2.6vw,29px);border-radius:18px;color:white;background:#0e3b50}
+.garden-note p:last-child{font-size:.92rem;color:#d3edf7}
+.replay a{display:inline-block;padding:.76rem 1.05rem;color:#0e3b50;background:#ffdc93;border-radius:9px;margin:.35rem 0}
+.replay a:focus-visible{outline-color:white}
+#sources,#figures{margin-top:1.25rem}
+.garden-chart .days{height:94px;display:flex;gap:clamp(1px,.33vw,4px)}
+.days i{background:#d6e7ef;flex:1;display:flex;flex-direction:column-reverse}
+.days b,.key span:first-child:before{background:#00766f}
+.days em,.key span:nth-child(2):before{background:repeating-linear-gradient(45deg,#f9bf67 0 3px,#873b16 3px 6px)}
+.key span:last-child:before{background:#d6e7ef}
+.key span:before{margin-right:.38rem;display:inline-block;width:.86rem;height:.86rem;content:"";vertical-align:-.06rem}
+.key span{display:inline-block;margin-right:.8rem}
+.ticks{display:flex;justify-content:space-between;font-size:.84rem;color:#365568}
+table{border-collapse:collapse;table-layout:fixed;width:100%;margin:.6rem 0}
+table th,table td{white-space:normal;padding:.7rem .28rem;font-size:1rem;text-align:right;border-bottom:1px solid #c1dce6}
+table th:first-child{text-align:left;width:30%}
+table caption{text-align:left;color:#365568;font-size:.93rem;padding:.4rem 0}
+.comparison td:last-child{font-weight:780;color:#00625e;background:#d5f6ed}
+.garden-chart th:first-child{width:11%}
+#sources li,.card li{margin:.6rem 0}
+@media(max-width:860px){.garden-grid{grid-template-columns:1fr}}
+@media(max-width:560px){
+ body>header nav{gap:.55rem}
+ table th,table td{font-size:clamp(.78rem,3.2vw,.98rem);padding:.76rem .12rem}
+ .key{font-size:.8rem}
+ .key span{margin-left:0}
+ .garden-chart .key{display:flex;flex-wrap:wrap;gap:.35rem}
+
+ .card{padding:13px}
+}
+@media print{.garden-note{color:#0e3b50;background:white;padding:0}.garden-note p:last-child{color:#0e3b50}.garden-grid{display:block}.days,.key{print-color-adjust:exact}}
+tbody th{position:static;color:#0d3347;background:transparent}
+thead th{position:static}
+tbody a{display:block;padding:.2rem 0}
