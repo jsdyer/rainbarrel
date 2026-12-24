@@ -10,13 +10,16 @@
   <link rel="stylesheet" href="./style.css">
   <script type="module" src="./app.mjs"></script>
   {{VISIT_COUNTER}}
+  <link rel="stylesheet" href="./survey.css">
+  <script type="module" src="./survey.mjs"></script>
 </head>
 <body data-tool-id="{{TOOL_ID}}">
 <a class="skip" href="#main">Skip to calculator</a>
 <header><a href="https://coolcode.ca/">← CoolCode.ca</a><nav aria-label="On this page"><a href="#daily">Daily log</a><a href="#sources">Sources</a></nav></header>
 <main id="main">
   <div class="mast">
-    <div><h1>{{TITLE}}</h1><p>{{DESCRIPTION}}</p>{{COMMITMENTS}}</div>
+    <div><h1>{{TITLE}}</h1><p>{{DESCRIPTION}}</p>{{COMMITMENTS}}
+    <a class="study-jump" href="#survey">Who catches the rain? ↓</a></div>
     <svg class="shed" viewBox="0 0 336 155" aria-hidden="true">
       <circle cx="115" cy="92" r="59" fill="#82c9ed"/>
       <g fill="#f0fbff"><path d="M20 47a11 11 0 0 1 7-21 18 18 0 0 1 35 3 10 10 0 0 1 6 18zM186 33a10 10 0 0 1 7-19 17 17 0 0 1 32 3 9 9 0 0 1 6 16Z"/></g>
@@ -75,7 +78,47 @@
     </section>
   </div>
   <!-- garden-comparisons -->
-  <section id="sources" class="card">
+  <section id="survey" aria-labelledby="survey-title">
+  <span class="study-byline">Households and the Environment Survey · 2015–2023</span>
+  <h2 id="survey-title">Who had a barrel or cistern?</h2>
+  <p>Which place had a larger share of households with rainwater storage? Choose two places, make a guess and look for the blue barrels. Each tiny home represents one percentage point.</p>
+  <div class="survey-choices">
+    <label>Survey year<select id="survey-year"></select></label>
+    <label>Area A<select id="survey-a"></select></label>
+    <label>Area B<select id="survey-b"></select></label>
+  </div>
+  <div class="survey-votes">
+    <button id="survey-vote-a">A had more</button><button id="survey-vote-b">B had more</button>
+    <button id="survey-vote-tie">Same share</button><button id="survey-show">Just show me</button>
+  </div>
+  <p id="survey-answer" role="status"></p>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <symbol id="survey-dry" viewBox="0 0 32 28"><path fill="#97b4ad" d="M4 10H23V26H4Z"/><path fill="#64877e" d="M0 12L13 1L27 12ZM9 16H16V26H9Z"/></symbol>
+    <symbol id="survey-wet" viewBox="0 0 32 28">
+      <path fill="#ffcc7e" d="M4 10H23V26H4Z"/><path fill="#b04628" d="M0 12L13 1L27 12Z"/>
+      <path fill="#623424" d="M9 16H15V26H9Z"/>
+      <rect x="18" y="12" width="13" height="15" rx="3" fill="#0563aa" stroke="#00355b" stroke-width="1.8"/>
+      <path stroke="#85e8ff" stroke-width="2" d="M19 16H30M19 23H30"/>
+    </symbol>
+  </defs></svg>
+  <div class="survey-pair">
+    <div><h3 id="survey-label-a"></h3><div id="survey-homes-a" aria-hidden="true"></div></div>
+    <div><h3 id="survey-label-b"></h3><div id="survey-homes-b" aria-hidden="true"></div></div>
+  </div>
+  <div id="survey-details" hidden><h3>Try another survey</h3><div id="survey-trend"></div>
+    <p id="survey-proof"></p>
+    <p>Estimates cover all households. E means use with caution. F means too unreliable to publish. A dash means no row. A barrel tells us little about the litres collected.</p>
+  </div>
+  <button id="survey-replay">Replay rain on a roof ↑</button>
+  <p id="survey-nearby"></p>
+  <details><summary>Where the figures come from</summary>
+    <p>Adapted from Statistics Canada table 38-10-0282-01. In the <a href="https://www150.statcan.gc.ca/n1/tbl/csv/38100282-eng.zip">original CSV (ZIP)</a>, select “Municipal and non-municipal water supply” and “Had a barrel or cistern”. Use REF_DATE, GEO, VALUE and STATUS. Header is row 1. The difference is the larger minus smaller published percentage. This comparison does not test statistical significance.</p>
+    <p>Cities refer to metro areas. Homes illustrate survey percentages. The roof model uses daily rainfall from individual weather stations and your chosen settings in a separate period.</p></details>
+  <p id="survey-error" role="alert" hidden></p>
+  <div class="study-foot"><a id="survey-link" href="#survey">Link to this view</a> · <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3810028201">Statistics Canada source</a> · <a href="./survey-2026-12-24.json">Local data (JSON)</a> · Captured 24 Dec 2026</div>
+  <noscript><p>Enable JavaScript to play. In 2023, 26% of households in the Calgary metro area reported a barrel or cistern, compared with 6% in Vancouver. Reveal the survey and try the same areas in the rainfall simulator.</p></noscript>
+</section>
+    <section id="sources" class="card">
     <h2>Check the numbers</h2>
     <p id="scope"></p>
     <div class="pair" id="links"></div>

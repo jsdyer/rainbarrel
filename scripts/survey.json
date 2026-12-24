@@ -1,0 +1,26 @@
+{
+  "captured": "2026-12-24",
+  "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3810028201",
+  "file": "https://www150.statcan.gc.ca/n1/tbl/csv/38100282-eng.zip",
+  "sha256": "199e5fd3b44b0ce2113d9ed9a2dc5f261c37a1e59be247045c0f855d4af371af",
+  "expected": 252,
+  "defaults": {
+    "first": "Calgary, Alberta",
+    "second": "Vancouver, British Columbia",
+    "stations": {
+      "Abbotsford-Mission, British Columbia": "1100031",
+      "Calgary, Alberta": "3031092",
+      "Edmonton, Alberta": "3012216",
+      "Halifax, Nova Scotia": "8202251",
+      "Kamloops, British Columbia": "116C8P0",
+      "Moncton, New Brunswick": "8103201",
+      "Montréal, Quebec": "7025251",
+      "Nanaimo, British Columbia": "10253G0",
+      "Ottawa-Gatineau, Ontario/Quebec": "6106001",
+      "St. John's, Newfoundland and Labrador": "8403505",
+      "Toronto, Ontario": "6158731",
+      "Vancouver, British Columbia": "1108395",
+      "Victoria, British Columbia": "1018621"
+    }
+  }
+}

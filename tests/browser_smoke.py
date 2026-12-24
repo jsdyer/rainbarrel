@@ -45,6 +45,18 @@ def main():
                                 route.fulfill(status=204)
                         page.route('**/*',route_local)
                     page.goto(url)
+                    page.click('#survey-vote-a')
+                    assert '20 percentage points' in page.inner_text('#survey-answer')
+                    assert page.locator('#survey-homes-a use[href="#survey-wet"]').count()==26
+                    assert page.locator('#survey-homes-b use[href="#survey-wet"]').count()==6
+                    page.click('#survey-replay')
+                    assert page.input_value('#a')=='3031092' and page.input_value('#b')=='1108395'
+                    page.click('#reset')
+                    page.select_option('#survey-b','Kelowna, British Columbia')
+                    assert 'Unavailable' in page.inner_text('#survey-label-b')
+                    assert page.locator('#survey-homes-b use').count()==0
+                    page.select_option('#survey-b','Vancouver, British Columbia')
+                    page.evaluate("window.scrollTo(0, 0)")
                     page.wait_for_selector('#extraA')
                     assert page.inner_text('#extraA')=='200 L' and page.inner_text('#extraB')=='0 L'
                     assert '28 matched days out of 31' in page.inner_text('#traces')

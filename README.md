@@ -5,6 +5,7 @@
 <!-- coolcode:guide -->
 In July 2025, a 50 m² roof collecting 80% of the rain and a 20 L evening draw would have supplied 268 L from one 200 L barrel at Fort Langley and 468 L from two. Halifax Stanfield supplied 600 L in both cases. Choose July 8 to see how much spilled in the first storm. Raise the evening draw to 25 L and Halifax gains 47 L from the second barrel. Replay a different month, download the daily balance or open the same station pair in Weather Archive.
 The Vancouver comparison shows why a larger roof and a second barrel can give different results. Replay each August and check when the heaviest rain arrived.
+In 2023, 26% of households in the Calgary metro area reported a barrel or cistern, compared with 6% in Vancouver. Reveal the survey and try the same areas in the rainfall simulator.
 <!-- /coolcode:guide -->
 
 [Try Toronto and Montréal in September 2026](https://coolcode.ca/rainbarrel/#a=6158731&b=7025251&month=2026-09&day=7&edition=2026-12-18). The extra supply is 188 L at Toronto International and 176 L at Montréal International under the defaults.
@@ -54,3 +55,17 @@ python3 -m http.server 8000 --directory dist
 ```
 
 Open http://localhost:8000/. Commit the reviewed source, tests, documentation, configuration and dated data. Leave `dist/` out of Git. Push to main for the existing GitHub Pages workflow. Verify the live default comparison, the dated link and the Weather Archive handoff. Synchronize the hub guide, catalogue, operations inventory and fixed-edition review following the [CoolCode release procedure](https://github.com/jsdyer/jsdyer.github.io/blob/main/docs/tool-lifecycle.md).
+
+## [Households and the Environment Survey · 2015–2023](https://coolcode.ca/rainbarrel/#survey)
+
+Statistics Canada, Table 38-10-0282-01, Outdoor water usage by households, released December 9, 2025, under the [Statistics Canada Open Licence](https://www.statcan.gc.ca/en/reference/licence). This is a CoolCode adaptation. Statistics Canada does not endorse this product.
+
+The 252 records cover all five survey editions in the table for the combined municipal and non-municipal supply category, “Had a barrel or cistern”. Note 2 uses all households as the denominator. Each little home illustrates one percentage point of the estimate. The counts are illustrative. This descriptive comparison does not test statistical significance. E means use with caution. F means the estimate is too unreliable to publish. Geographic coverage varies across years.
+
+Recheck every two years. To connect another metro area to the simulator, review a matching weather station and add the exact GEO and station ID to `defaults.stations` in the survey config. This is a nearby station example. It does not represent all households in a metro area.
+
+Original [publisher record](https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3810028201) and [download](https://www150.statcan.gc.ca/n1/tbl/csv/38100282-eng.zip). This is a separate, reviewed edition, with no change to the primary tool's refresh cadence. Selections stay in this tab unless you share the generated link.
+
+### Expand or customize the survey view
+
+Run `python3 scripts/survey.py` or pass a saved download as the first argument. For a new edition, review the fields, coverage, publication terms, and methodology. Pin a newly reviewed SHA-256, captured date and expected row count in `scripts/survey.json` and adjust its defaults if desired. Rerun the importer and keep prior files. Update the dated URL in `web/survey.mjs`, the linked HTML and guide, then check the anchors in `tests/test_survey.py`. Use the normal test, build, browser and main-branch Pages steps before resyncing the CoolCode guide and manifest.

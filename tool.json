@@ -1,7 +1,7 @@
 {
   "id": "rainbarrel",
   "title": "Rain Barrel",
-  "description": "Replay Canadian rainfall on your roof and see how much extra water a second barrel could have supplied to your garden.",
+  "description": "Replay Canadian rainfall on your roof, test a second barrel and compare how often households reported a barrel or cistern.",
   "category": "places",
   "tags": [
     "rainwater harvesting",
@@ -19,7 +19,10 @@
     "Halifax Stanfield",
     "Calgary",
     "Toronto",
-    "Vancouver"
+    "Vancouver",
+    "rain barrel ownership",
+    "cisterns",
+    "Households and the Environment Survey"
   ],
   "icon": "chart-no-axes-combined",
   "url": "/rainbarrel/",
@@ -28,6 +31,6 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Environment and Climate Change Canada daily rainfall at selected stations drives a garden watering model with adjustable collection and storage."
+    "detail": "ECCC daily rainfall drives the roof model. Statistics Canada table 38-10-0282-01 covers household equipment through 2023."
   }
 }
