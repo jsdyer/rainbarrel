@@ -11,37 +11,115 @@
   <script type="module" src="./app.mjs"></script>
   {{VISIT_COUNTER}}
   <link rel="stylesheet" href="./survey.css">
+  <link rel="stylesheet" href="./garden.css">
   <script type="module" src="./survey.mjs"></script>
 </head>
 <body data-tool-id="{{TOOL_ID}}">
 <a class="skip" href="#main">Skip to calculator</a>
-<header><a href="https://coolcode.ca/">← CoolCode.ca</a><nav aria-label="On this page"><a href="#daily">Daily log</a><a href="#sources">Sources</a></nav></header>
 <main id="main">
   <div class="mast">
-    <div><h1>{{TITLE}}</h1><p>{{DESCRIPTION}}</p>{{COMMITMENTS}}
-    <a class="study-jump" href="#survey">Who catches the rain? ↓</a></div>
-    <svg class="shed" viewBox="0 0 336 155" aria-hidden="true">
-      <circle cx="115" cy="92" r="59" fill="#82c9ed"/>
-      <g fill="#f0fbff"><path d="M20 47a11 11 0 0 1 7-21 18 18 0 0 1 35 3 10 10 0 0 1 6 18zM186 33a10 10 0 0 1 7-19 17 17 0 0 1 32 3 9 9 0 0 1 6 16Z"/></g>
-      <path d="M21 56l-5 10m24-10-5 10m24-10-5 10M24 77l-5 10m24-10-5 10m222-41-5 10m25-10-5 10m-6 12-5 10M170 6l-4 9m-17-7-4 9" stroke="#3385ac" stroke-width="4" stroke-linecap="round"/>
-      <path d="M64 141V71l46-39h80v109" fill="#ffda92"/>
-      <path d="M113 72h78v69h-78" fill="#f4ad5b"/>
-      <path d="M51 74l48-49h65l45 49H103l-26-26" fill="#d85c35"/>
-      <path d="M48 73l50-50 50 50" fill="#ffda92" stroke="#923f34" stroke-width="8"/>
-      <path d="M84 141V92h25v49M135 87h28v26h-28" fill="#0c455a"/>
-      <path d="M149 87v26m-14-13h28" stroke="#fff0c8" stroke-width="4"/>
-      <path d="M144 73h59v16h27v15" stroke="#153c4e" stroke-width="8" fill="none" stroke-linejoin="round"/>
-      <rect x="201" y="98" width="53" height="45" fill="#008373" rx="7"/>
-      <path d="M199 101h57m-53 13h49m-49 16h49" stroke="#114a4b" stroke-width="5"/>
-      <path d="M239 121h22v7" stroke="#ffd172" stroke-width="6" fill="none"/>
-      <path d="M291 143q-42-41-9-25-16-55 12-26 4-35 19-22 12 9-6 39 50-18 3 34M47 144Q6 99 40 112q-2-38 17-2 26-24 5 34" fill="#25875b"/>
-      <path d="M1 144q177-10 331 0-112 16-331 0" fill="#185a55"/>
-    </svg>
+    <div><h1>{{TITLE}}</h1><p>{{DESCRIPTION}}</p>{{COMMITMENTS}}</div>
+    <nav class="garden-jumps" aria-label="On this page"><a href="#controls">Calculator</a><a href="#daily">Daily log</a><a href="#survey">Survey</a><a href="#sources">Sources</a></nav>
   </div>
   <noscript><p>Enable JavaScript for the calculator. In July 2025, two 200 L barrels supplied 468 L at Fort Langley versus 268 L with one for the example garden.</p></noscript>
   <p id="error" role="alert" hidden></p>
   <div id="calc" hidden>
-    <section class="controls card" aria-labelledby="question">
+    <section id="garden" tabindex="-1" class="card" aria-labelledby="garden-title">
+      <div class="title">
+        <div>
+          <div class="garden-kicker" id="garden-period"></div>
+          <h2 id="garden-title">Can your garden survive the summer?</h2>
+        </div>
+        <button id="challenge">Play the spare barrel game</button>
+      </div>
+      <p class="garden-intro"><span id="routine"></span> <a href="#controls">Change garden ↓</a></p>
+      <div id="round" hidden>
+        <div class="title"><b id="score"></b><button id="leave">Exit game</button></div>
+        <p id="task">You have one spare barrel. Where would it add more full watering days? Look for rain that spills, then a dry spell. Earn one point for each right pick. Changing your garden ends the game.</p>
+        <div id="votes" role="group" aria-labelledby="task">
+          <button id="vote-A"></button><button id="vote-B"></button><button id="vote-tie">Same gain</button>
+        </div>
+        <div class="title"><span id="verdict" role="status"></span><button id="another" hidden>Next round</button></div>
+      </div>
+      <div id="garden-board" class="garden-board">
+        <div class="garden-plots"></div>
+        <div id="garden-key">
+          <span><i class="enough"></i>Full</span><span><i class="some"></i>Partial</span><span><i class="empty"></i>None</span>
+          <span>One mark per evening</span><span id="bonus-key">+ Extra full days with barrel two</span>
+        </div>
+        <div class="garden-tools">
+          <button id="play">▶ Replay month</button>
+          <label for="garden-day" id="garden-date"></label>
+          <input id="garden-day" type="range" min="1" aria-label="Day in the garden">
+          <div id="tank-choice" role="group" aria-label="Show storage in both gardens">
+            <button id="show-one">1 barrel</button><button id="show-two">2 barrels</button>
+          </div>
+        </div>
+      </div>
+      <div id="rescue" hidden><button id="first-extra"></button><span id="why"></span></div>
+      <p class="fine">Start empty and water every evening, even in rain. Flowers show full draws. This models supply, not plant health.</p>
+      <div class="title fine"><a id="garden-link">Link to these results</a><span id="garden-source"></span><a href="#sources">How it works ↓</a></div>
+    </section>
+    <template id="plot">
+      <article class="garden-plot">
+        <div class="plot-title"><h3></h3><strong class="bonus"></strong></div>
+        <div class="summary"><span></span> <button class="dry-start"></button></div>
+        <div class="garden-scene" aria-hidden="true">
+          <svg viewBox="0 0 460 143" width="460" height="143">
+            <g class="sunlight" fill="#ffcb43">
+              <circle cx="374" cy="43" r="26"/>
+              <path d="M374 6v5m0 64v5m-37-37h5m64 0h5m-11-26-4 4m-44 44-4 4m52 0-4-4m-44-44-4-4" stroke="#ffb434" stroke-width="5" stroke-linecap="round"/>
+            </g>
+            <g class="clouds" fill="#f4feff">
+              <path d="M82 20c-12 0-12-15 2-15C88-5 112 1 112 9q21-1 15 11Z" transform="translate(50 6)"/>
+              <path d="M227 33c-16-2-14-22 3-20 4-19 32-16 34 3 11-7 22 4 17 13-3 6-7 4-14 4Z"/>
+              <path d="M393 63c-16-1-17-17-2-21 2-16 26-18 31 0q25-5 21 21Z"/>
+            </g>
+            <path d="M0 82 Q70 44 224 91Q342 52 460 93V143H0Z" fill="#78b792"/>
+            <path d="M0 83 Q116 108 226 93Q318 81 460 84V143H0Z" fill="#a8d66e"/>
+            <path d="M0 113Q126 94 257 115Q365 98 460 110V143H0Z" fill="#66ab62"/>
+            <path d="M0 56H98V128H0Z" fill="#ffcf85"/>
+            <path d="M0 18H84L115 58H0Z" fill="#df683a"/>
+            <path d="M7 18L39 58M32 18L64 58M57 18L89 58" stroke="#ed8e60" stroke-width="4"/>
+            <path d="M0 59H111V72H138V83" fill="none" stroke="#234d5f" stroke-linejoin="round" stroke-width="7"/>
+            <path d="M23 75H66V107H23Z" fill="#235675" stroke="#fff6da" stroke-width="5"/>
+            <path d="M45 75V107M23 91H66" stroke="#fff6da" stroke-width="3"/>
+            <g fill="#166c53"><path d="M0 137v-20q10-4 16 4-4-22 10-16 5 1 9 19 24-18 24 7Z"/><path d="M418 132q-20-31 4-12-8-32 9-19 6-29 17-11 6 6-3 26 6-9 15-7v25Z"/></g>
+            <path d="M55 132q151-13 388 0-122 16-388 0" fill="#40895e"/>
+            <g class="pipe" stroke="#15475b" stroke-width="6" fill="none"><path d="M160 112H182"/></g>
+            <g class="tank-pair">
+              <g class="garden-tank">
+                <rect x="107" y="80" rx="7" width="57" height="50" fill="#f7fbf9" stroke="#164457" stroke-width="4"/>
+                <rect class="water-level" x="109" y="83" width="53" height="45" rx="4" fill="#09a6d0"/>
+                <path d="M106 82H165M110 98H161M110 115H161" stroke="#164457" stroke-width="4" stroke-linecap="round"/>
+                <path d="M117 87V124" stroke="#fff" stroke-width="4" opacity=".45"/>
+              </g>
+            </g>
+            <g class="sprouts"></g>
+            <path d="M248 116H418V136H248Z" fill="#b95a37"/>
+            <path d="M246 116H420" stroke="#ffab69" stroke-width="7" stroke-linecap="round"/>
+            <path d="M261 123V132M380 123V132" stroke="#884025" stroke-width="5"/>
+            <g class="drops" stroke="#258ac3" stroke-width="3" stroke-linecap="round"></g>
+          </svg>
+        </div>
+        <p class="today"></p>
+        <div class="rows"></div>
+        <p class="gap" hidden></p>
+        <a class="station-link"></a>
+      </article>
+    </template>
+    <template id="sprout">
+      <svg><g>
+        <path d="M0 0V-39" stroke="#185742" stroke-width="4"/>
+        <path d="M0-8Q-21-9-20-26Q-2-24 0-8Q3-30 20-28Q18-8 0-8" fill="#197452"/>
+        <g class="flower">
+          <path d="M0-50C-17-68-27-49-13-43C-39-41-23-17-9-31C-7-13 13-17 9-33C23-20 35-44 12-43C31-58 3-69 0-50" fill="currentColor" stroke="#fff4c0" stroke-width="1.5"/>
+          <circle cy="-42" r="8" fill="#873b1b"/>
+          <path d="M-4-42q4 6 8 0" stroke="#fff4c0" fill="none" stroke-width="1.5"/>
+        </g>
+      </g></svg>
+    </template>
+    <section id="controls" class="controls card" aria-labelledby="question">
       <div class="title"><h2 id="question">Would a second barrel have helped?</h2><button id="reset">Reset example</button></div>
       <div class="locations">
         <label><span>Month</span><select id="month"></select></label>
@@ -54,7 +132,7 @@
         <label>Each barrel <output for="capacity"></output><input type="range" id="capacity"></label>
         <label>Rain collected <output for="rate"></output><input type="range" id="rate"></label>
       </div>
-      <div class="title"><p id="setup"></p><a href="#totals">See results ↓</a></div>
+      <div class="title"><p id="setup"></p><a href="#totals">See results ↓</a><a href="#garden">Replay garden ↑</a></div>
     </section>
     <section id="totals" aria-label="Monthly comparison" class="pair" tabindex="-1"></section>
     <p class="sr" id="updates" role="status"></p>
@@ -125,6 +203,7 @@
     <p><a id="archive" href="https://coolcode.ca/weatherarchive/">Compare rainfall in Weather Archive ↗</a> for the same stations and dates. The archive may contain revisions. <span id="traces"></span></p>
     <details open><summary>How the barrels work</summary>
       <p>Use the horizontal roof area draining to your downspout. For precise changes, select a slider and use the arrow keys. One millimetre of rain over one square metre gives one litre. With 50 m² of roof and 80% collection, 5 mm of rain sends 200 L to storage.</p>
+      <p>The garden above counts each evening that meets your full request. Subtract the count for one barrel from the count for two to get extra full days. A dry spell is a run of days with zero or trace rain. The garden’s blue rain bars share a scale across both stations. The game awards one point for identifying which garden would gain more full days with a spare barrel, including ties.</p>
       <p>Both setups start empty. Each day the model adds collected rain, spills water above capacity, then draws up to the requested evening amount. A pair of linked barrels shares its full capacity. Unused water carries into tomorrow. The coloured bars show the share of total demand supplied. Extra litres compare actual modelled draws over the month.</p>
       <p>We assume constant demand even on wet days. The model ignores evaporation, freezing, snowmelt and the timing of rain within a day. Station weather can differ from your garden. These are historical scenarios, without a forecast or a watering recommendation.</p>
     </details>
@@ -136,6 +215,6 @@
   </section>
   <!-- common-use-links -->
 </main>
-<footer><span>By Jeffrey Dyer · <a href="{{SOURCE_URL}}">Source code</a></span>{{ISSUE_LINK}}</footer>
+<footer><a href="https://coolcode.ca/">← CoolCode.ca</a><span>By Jeffrey Dyer · <a href="{{SOURCE_URL}}">Source code</a></span>{{ISSUE_LINK}}</footer>
 </body>
 </html>

@@ -1,4 +1,4 @@
-"""Exercise the published subpath and two widths with a local HTTP server."""
+"""Exercise the published subpath and four widths with a local HTTP server."""
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import os
@@ -16,6 +16,62 @@ ROOT = Path(__file__).resolve().parents[1]
 class QuietHandler(SimpleHTTPRequestHandler):
     def log_message(self, *args):
         pass
+
+
+def garden_checks(page, width):
+    plots = page.locator('.garden-plot')
+    assert plots.count() == 2
+    assert plots.first.locator('.bonus').inner_text() == '+10 full days'
+    assert plots.last.locator('.bonus').inner_text() == '+0 full days'
+    assert plots.first.locator('.rows strong').all_inner_texts() == ['13/31', '23/31']
+    assert plots.last.locator('.rows strong').all_inner_texts() == ['30/31', '30/31']
+    assert 'CLIMATE_IDENTIFIER=1102912' in plots.first.locator('.station-link').get_attribute('href')
+    assert '2026-12-18' in page.inner_text('#garden-source')
+    assert page.locator('.strip:not(.rain-strip) i').count() == 124
+    plots.first.locator('.dry-start').click()
+    assert page.input_value('#day') == '10'
+    page.click('#first-extra')
+    assert page.input_value('#day') == page.input_value('#garden-day') == '19'
+    assert plots.first.get_attribute('data-flower') == 'enough'
+    page.click('#show-one')
+    assert plots.first.get_attribute('data-flower') == 'empty'
+    assert '0 L used' in plots.first.locator('.today').inner_text()
+    shared = page.get_attribute('#garden-link', 'href')
+    assert 'view=garden' in shared and 'barrels=1' in shared
+    page.locator('#garden-day').press('ArrowLeft')
+    assert page.input_value('#day') == '18'
+    page.goto(shared)
+    page.wait_for_function("document.getElementById('day').value==='19'")
+    assert page.get_attribute('#show-one','aria-pressed') == 'true'
+    page.click('#play')
+    page.wait_for_function("Number(document.getElementById('day').value)>=2")
+    page.click('#play')
+    assert 'Resume' in page.inner_text('#play')
+    page.click('#play')
+    page.locator('#garden-day').press('Home')
+    assert page.input_value('#day') == '1'
+    assert 'Replay' in page.inner_text('#play')
+    page.click('#challenge')
+    for index in range(5 if width == 390 else 1):
+        if index:
+            page.click('#another')
+        assert page.locator('.strip:not(.rain-strip)').count() == 2
+        assert page.is_hidden('#tank-choice')
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        assert page.inner_text('#score').startswith(f'Round {index+1} of 5')
+        page.click('#vote-A')
+        assert page.locator('.strip:not(.rain-strip)').count() == 4
+        gains = [int(s.split()[0]) for s in page.locator('.bonus').all_inner_texts()]
+        assert ('You got it!' in page.inner_text('#verdict')) == (gains[0] > gains[1])
+    if width == 390:
+        assert 'Final score' in page.inner_text('#verdict')
+        page.click('#another')
+        assert '0 points' in page.inner_text('#score')
+    page.click('#leave')
+    assert page.get_attribute('#show-one','aria-pressed') == 'true'
+    assert page.input_value('#a') == '1102912' and page.input_value('#b') == '8202251'
+    page.click('#reset')
+    page.click('#show-two')
 
 
 def main():
@@ -45,6 +101,7 @@ def main():
                                 route.fulfill(status=204)
                         page.route('**/*',route_local)
                     page.goto(url)
+                    garden_checks(page, width)
                     page.click('#survey-vote-a')
                     assert '20 percentage points' in page.inner_text('#survey-answer')
                     assert page.locator('#survey-homes-a use[href="#survey-wet"]').count()==26
@@ -79,6 +136,8 @@ def main():
                     page.select_option('#month','2025-06')
                     assert 'No estimate' in page.inner_text('#totals')
                     assert page.locator('#extraB').count()==0
+                    assert page.locator('.garden-plot:last-child .gap').is_visible()
+                    assert not page.locator('.garden-plot:last-child .garden-scene').is_visible()
                     page.select_option('#b','6158731')
                     assert 'b=6158731' in page.get_attribute('#archive','href')
                     page.click('#reset')

@@ -1,7 +1,7 @@
 {
   "id": "rainbarrel",
   "title": "Rain Barrel",
-  "description": "Replay Canadian rainfall on your roof, test a second barrel and compare how often households reported a barrel or cistern.",
+  "description": "Replay real Canadian rain on your roof. Grow flowers, compare one barrel with two and decide which garden gets the spare.",
   "category": "places",
   "tags": [
     "rainwater harvesting",
@@ -22,7 +22,9 @@
     "Vancouver",
     "rain barrel ownership",
     "cisterns",
-    "Households and the Environment Survey"
+    "Households and the Environment Survey",
+    "watering game",
+    "dry spells"
   ],
   "icon": "chart-no-axes-combined",
   "url": "/rainbarrel/",

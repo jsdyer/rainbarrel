@@ -1,3 +1,4 @@
+import {createGarden} from './garden.mjs';
 import {compare, complete, readSettings, weatherLink, source, csv} from './model.mjs';
 
 const $ = id => document.getElementById(id);
@@ -49,7 +50,12 @@ async function start() {
     };
   }
 
-  function render() {
+  const garden=createGarden({data,edition,selectDay,period,L,rain,update(patch,keepGame){
+    Object.assign(state,patch);
+    render(keepGame);
+  }});
+
+  function render(keepGame=false) {
     const month = period(state.month);
     for (const id of ['a','b','month',...Object.keys(units)]) $(id).value=state[id];
     for (const [id, unit] of Object.entries(units)) {
@@ -140,6 +146,7 @@ async function start() {
       $('charts').append(chart);
     }
     $('day').max = last;
+    garden.render(state,pairs,keepGame);
     selectDay(state.day);
     $('choices').replaceChildren();
     months.forEach(m=>{
@@ -160,6 +167,7 @@ async function start() {
     $('url').hidden = true;
     $('copied').textContent = '';
     state.day = Math.max(1, Math.min(last,n));
+    garden.select(state.day);
     $('day').value = state.day;
     const text = state.day+' '+period(state.month);
     $('dayText').value = text;
@@ -213,6 +221,8 @@ async function start() {
     }
   }
 
+  $('daily').addEventListener('input',garden.stop);
+  $('daily').addEventListener('click',garden.stop);
   $('log').ontoggle=()=>{if ($('log').open) drawLog()};
   $('day').oninput=()=>selectDay(+$('day').value);
   $('prev').onclick=()=>selectDay(state.day-1);
@@ -233,16 +243,25 @@ async function start() {
     link.click();
     setTimeout(()=>URL.revokeObjectURL(link.href),10000);
   };
+  function showGarden() {
+    const params=new URLSearchParams(location.hash.slice(1));
+    if (params.get('view')==='garden' || location.hash==='#garden') {
+      $('garden').scrollIntoView({block:'start'});
+    }
+  }
   window.addEventListener('hashchange',()=>{
     if (location.hash.includes('=')) {
       const target=new URLSearchParams(location.hash.slice(1)).get('edition');
       if (target && editions.includes(target) && target!==edition) return location.reload();
       state=readSettings(data,location.hash);
+      garden.fromLink();
       render();
+      showGarden();
     }
   });
   render();
   $('calc').hidden=false;
+  showGarden();
 }
 start().catch(error=>{
   console.error(error);

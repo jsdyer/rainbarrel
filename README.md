@@ -3,12 +3,20 @@
 [Open Rain Barrel](https://coolcode.ca/rainbarrel/) to replay a garden watering routine using historical Canadian rainfall. By Jeffrey Dyer.
 
 <!-- coolcode:guide -->
-In July 2025, a 50 m² roof collecting 80% of the rain and a 20 L evening draw would have supplied 268 L from one 200 L barrel at Fort Langley and 468 L from two. Halifax Stanfield supplied 600 L in both cases. Choose July 8 to see how much spilled in the first storm. Raise the evening draw to 25 L and Halifax gains 47 L from the second barrel. Replay a different month, download the daily balance or open the same station pair in Weather Archive.
+Give one garden a spare barrel. Which gains more full watering days? In July 2025, a 50 m² roof collecting 80% of the rain and a 20 L evening draw would have supplied 268 L from one 200 L barrel at Fort Langley and 468 L from two. That adds ten full evenings, from 13 to 23. Halifax Stanfield supplied 600 L and 30 full evenings in both cases. Choose July 8 to watch the barrels spill. Jump to July 19 for the first extra full watering at Fort Langley. Raise the evening draw to 25 L and Halifax gains 47 L from the second barrel. Replay a different month, download the daily balance or open the same station pair in Weather Archive.
 The Vancouver comparison shows why a larger roof and a second barrel can give different results. Replay each August and check when the heaviest rain arrived.
 In 2023, 26% of households in the Calgary metro area reported a barrel or cistern, compared with 6% in Vancouver. Reveal the survey and try the same areas in the rainfall simulator.
 <!-- /coolcode:guide -->
 
 [Try Toronto and Montréal in September 2026](https://coolcode.ca/rainbarrel/#a=6158731&b=7025251&month=2026-09&day=7&edition=2026-12-18). The extra supply is 188 L at Toronto International and 176 L at Montréal International under the defaults.
+
+## [Can your garden survive the summer?](https://coolcode.ca/rainbarrel/#a=1102912&b=8202251&month=2025-07&day=8&edition=2026-12-18&view=garden)
+
+Choose a month, stations, roof, collection rate, barrel size and evening draw in the calculator. Replay that month or move the day slider. Select one or two barrels to see the stored water after the evening draw. The blue bars show daily rain on a shared scale. The two rows below show full, partial and missed draws, one mark per day. Select a mark to visit that day. The dry spell button jumps to the first day of the longest run of zero or trace rainfall. Equal runs use the earliest. The flowers illustrate the share supplied on the selected evening. Weather icons are illustrations keyed to measurable rainfall. Neither plant survival nor sunshine is observed.
+
+The spare barrel game deals up to five different months with two complete station records per round. Your roof and watering setup stay fixed. The gain is the count of full evening draws with two barrels minus the count with one. Pick the larger gain or a tie to earn one point. The game reveals both scenarios and the first extra full evening for the winning garden if there is one. Exit restores your initial comparison. Changing settings starts a fresh comparison. Link to these results includes the selected setup and day, with `view=garden` and `barrels=1` or `barrels=2`. Game scores and guesses stay in memory only.
+
+To check the example, read July 2025 TOTAL_RAIN in local date order for [Fort Langley 1102912](https://api.weather.gc.ca/collections/climate-daily/items?f=json&CLIMATE_IDENTIFIER=1102912&LOCAL_YEAR=2025&LOCAL_MONTH=7&limit=31) and [Halifax Stanfield 8202251](https://api.weather.gc.ca/collections/climate-daily/items?f=json&CLIMATE_IDENTIFIER=8202251&LOCAL_YEAR=2025&LOCAL_MONTH=7&limit=31) or use the [dated snapshot](https://coolcode.ca/rainbarrel/rain-2026-12-18.json). Apply the model below. On July 8, Fort Langley’s 12.8 mm sent 512 L to empty storage. One 200 L barrel spilled 312 L that day. Two spilled 112 L. The extra stored water first supplied a full draw missed by the single barrel on July 19.
 
 ## Records and scope
 
@@ -38,6 +46,8 @@ The offline build renders these pages with `scripts/gardens.py`. They keep the D
 To add another study, define its route, climate IDs and question in `PAGES`, then its periods and interpretation in `study`. Check the full daily records for both stations and validate the explanation against their dates before publishing. Leave older editions available. Run the tests below, inspect the linked calculator states and register new routes with the hub catalogue for the generated sitemap. The Python test compares each day of both storage sizes to the browser model using Node.
 
 ## Expand or customize
+
+Set the positive integer round limit and playback interval in milliseconds in the exported `game` object in `web/garden-model.mjs`. The game derives eligible pairs and periods from the selected edition. Its tests cover a short edition and a new station. No data refresh is needed for a game-only change.
 
 1. Edit the station ID to label map, years, months, defaults or integer slider limits in `config.json`. For example, add `"8202000":"Greenwood Airport"` under `stations`. Use seven-character ECCC climate IDs. Keep at least two stations, a complete default pair and a common set of months. Only request finished months.
 2. Run `python3 scripts/capture.py` with network access. This requests one GeoMet response per station and year. If using raw responses captured today, pass `--cache PATH` where each file is named `CLIMATEID-YEAR.json`. It rejects missing or repeated dates, changed station identities and truncated responses before writing a new `web/rain-YYYY-MM-DD.json`. Existing dated files cannot be overwritten.
